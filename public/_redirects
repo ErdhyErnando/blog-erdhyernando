@@ -1,0 +1,4 @@
+# Cloudflare static-asset redirects (see the note in astro.config.mjs).
+# The blog used to expose /blog/<slug> via a prerendered Astro.redirect stub,
+# which writes no usable HTML file - so these short URLs 404'd in production.
+/blog/*  /en/blog/:splat  301
