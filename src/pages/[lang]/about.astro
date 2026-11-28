@@ -1,0 +1,83 @@
+---
+import IndexLayout from "../../layouts/IndexLayout.astro";
+
+export const prerender = true;
+
+export function getStaticPaths() {
+    return ["en", "id"].map((lang) => ({ params: { lang } }));
+}
+
+const labels = {
+    en: {
+        title: "About — Erdhy Ernando's Blog",
+        heading: "what about it?",
+        intro: "the main page summarized it pretty well actually. i just want to re-learn how to write, some serious and technical some are just goofing around and some to make money!",
+        links: "you can check my other projects at",
+        outro: "if you want to ask me random questions or donate gpu my twitter dm and email is always open!",
+        back: "← back",
+    },
+    id: {
+        title: "Tentang — Blog Erdhy Ernando",
+        heading: "ada apa ya?",
+        intro: "sebenarnya halaman utama udah ngerangkum semuanya dengan cukup baik. aku cuma pengen belajar lagi cara nulis, ada yang serius dan teknis, ada yang cuma iseng, dan ada juga yang buat cari uang!",
+        links: "kamu bisa cek proyek lainku di",
+        outro: "kalau mau nanya-nanya random atau donasi gpu, dm twitter dan email-ku selalu terbuka!",
+        back: "← kembali",
+    },
+};
+
+const { lang } = Astro.params as { lang: "en" | "id" };
+const copy = labels[lang] ?? labels.en;
+const otherLang = lang === "id" ? "en" : "id";
+---
+
+<IndexLayout title={copy.title} lang={lang}>
+    <div class="about-container">
+        <h1 class="about-heading">{copy.heading}</h1>
+
+        <div style="text-align: left;">
+            <p style="font-weight: 700;">{copy.intro}</p>
+
+            <p style="font-weight: 700;">
+                {copy.links} <a
+                    href="https://erdhyernando.xyz"
+                    target="_blank"
+                    rel="noopener noreferrer">erdhyernando.xyz</a
+                >. {copy.outro}
+            </p>
+        </div>
+
+        <div class="about-links">
+            <a href={`/${otherLang}/about`}>
+                {otherLang === "id" ? "🇮🇩 ID" : "🇬🇧 EN"}
+            </a>
+        </div>
+
+        <div class="about-back">
+            <a href="/">{copy.back}</a>
+        </div>
+    </div>
+</IndexLayout>
+
+<style>
+    .about-container {
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: var(--padding-desktop);
+    }
+
+    .about-heading {
+        text-align: center;
+        margin-bottom: var(--spacing-2xl);
+    }
+
+    .about-links {
+        text-align: center;
+        margin-top: var(--spacing-xl);
+    }
+
+    .about-back {
+        text-align: center;
+        margin-top: var(--spacing-xl);
+    }
+</style>
