@@ -52,13 +52,14 @@ const formattedDate = date.toLocaleDateString(labels.locale, {
 </BaseLayout>
 
 <script>
+    type ReadsResponse = { count: number };
     const pathnameParts = window.location.pathname.split("/");
     const slug =
         pathnameParts[pathnameParts.length - 1] || pathnameParts.at(-2);
 
     if (slug) {
         fetch(`/api/reads/${slug}`)
-            .then((res) => res.json())
+            .then((res) => res.json() as Promise<ReadsResponse>)
             .then((data) => {
                 const counter = document.getElementById("read-counter");
                 if (counter) {
@@ -87,7 +88,7 @@ const formattedDate = date.toLocaleDateString(labels.locale, {
                     localStorage.setItem(`read_${slug}`, "1");
 
                     fetch(`/api/reads/${slug}`, { method: "POST" })
-                        .then((res) => res.json())
+                        .then((res) => res.json() as Promise<ReadsResponse>)
                         .then((data) => {
                             const counter =
                                 document.getElementById("read-counter");

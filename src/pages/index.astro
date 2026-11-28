@@ -11,7 +11,7 @@ let allPosts = await getCollection(
     ({ data, id }) => !data.draft && id.startsWith("en/"),
 );
 allPosts.sort(
-    (a, b) => new Date(b.data.date) - new Date(a.data.date).getTime(),
+    (a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime(),
 );
 
 const currentPage = parseInt(
@@ -32,7 +32,7 @@ if (currentPage > totalPages && currentPage > 1) {
         <div class="header-container">
             <h1 class="header-title">ERDHY ERNANDO'S BLOG</h1>
             <nav class="header-nav">
-                <a href="/about">about</a>
+                <a href="/en/about">about</a>
                 <a
                     href="https://erdhyernando.xyz"
                     target="_blank"
@@ -65,15 +65,28 @@ if (currentPage > totalPages && currentPage > 1) {
         display: flex;
         justify-content: space-between;
         align-items: flex-start;
+        gap: var(--spacing-md);
     }
 
     .header-title {
+        min-width: 0;
         font-size: var(--font-size-3xl);
         font-weight: 800;
     }
 
     .header-nav {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: var(--spacing-xs) var(--spacing-md);
         font-size: var(--font-size-sm);
+    }
+
+    @media (max-width: 480px) {
+        .header-nav {
+            gap: var(--spacing-xs) var(--spacing-sm);
+        }
     }
 
     .section {
