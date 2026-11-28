@@ -65,15 +65,28 @@ if (currentPage > totalPages && currentPage > 1) {
         display: flex;
         justify-content: space-between;
         align-items: flex-start;
+        gap: var(--spacing-md);
     }
 
     .header-title {
+        min-width: 0;
         font-size: var(--font-size-3xl);
         font-weight: 800;
     }
 
     .header-nav {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: var(--spacing-xs) var(--spacing-md);
         font-size: var(--font-size-sm);
+    }
+
+    @media (max-width: 480px) {
+        .header-nav {
+            gap: var(--spacing-xs) var(--spacing-sm);
+        }
     }
 
     .section {
