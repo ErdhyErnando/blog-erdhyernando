@@ -228,10 +228,17 @@ const labels = {
         const panel = document.getElementById("blog-toc-panel");
         if (!aside || !toggle || !panel) return;
 
+        const rail = aside;
+        const tocToggle = toggle;
+        const tocPanel = panel;
+
         function setCollapsed(collapsed: boolean) {
-            aside.classList.toggle("blog-rail--toc-collapsed", collapsed);
-            toggle.setAttribute("aria-expanded", collapsed ? "false" : "true");
-            panel.toggleAttribute("hidden", collapsed);
+            rail.classList.toggle("blog-rail--toc-collapsed", collapsed);
+            tocToggle.setAttribute(
+                "aria-expanded",
+                collapsed ? "false" : "true",
+            );
+            tocPanel.toggleAttribute("hidden", collapsed);
             try {
                 localStorage.setItem(TOC_COLLAPSED_KEY, collapsed ? "1" : "0");
             } catch {
@@ -498,6 +505,22 @@ const labels = {
     article iframe {
         max-width: 100%;
         height: auto;
+    }
+
+    /* --- YOUTUBE EMBED --- */
+    .yt-embed {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        margin-bottom: var(--spacing-lg);
+    }
+
+    .yt-embed iframe {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
     }
 
     /* --- BLOG LINKS --- */

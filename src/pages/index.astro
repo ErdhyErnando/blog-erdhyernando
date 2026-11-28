@@ -11,7 +11,7 @@ let allPosts = await getCollection(
     ({ data, id }) => !data.draft && id.startsWith("en/"),
 );
 allPosts.sort(
-    (a, b) => new Date(b.data.date) - new Date(a.data.date).getTime(),
+    (a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime(),
 );
 
 const currentPage = parseInt(
